@@ -1,0 +1,25 @@
+# ==========================================
+# LiteLLM - Configuration des modèles
+# Les valeurs ${NOM} sont remplacées par les variables de .env (router.py)
+# ==========================================
+
+model_list:
+  # LLM local principal (Phi-4 servi par LM Studio sur la même machine)
+  - model_name: "agent-local"
+    litellm_params:
+      model: "openai/${LOCAL_MODEL}"
+      api_base: "${LLM_API_BASE}"
+      api_key: "lm-studio"   # LM Studio n'exige pas de vraie clé
+      timeout: ${LLM_TIMEOUT_SECONDS}
+
+  # LLM cloud (repli, utilisé seulement si AGENT_MODE=hybrid ou cloud)
+  # La clé est lue par LiteLLM dans ANTHROPIC_API_KEY ou OPENAI_API_KEY.
+  - model_name: "agent-cloud"
+    litellm_params:
+      model: "${CLOUD_MODEL}"
+
+router_settings:
+  num_retries: 2
+  # Appliqué seulement en mode hybrid : en mode local, aucun repli vers le cloud
+  fallbacks:
+    - agent-local: ["agent-cloud"]

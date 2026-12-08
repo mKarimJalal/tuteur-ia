@@ -1,0 +1,40 @@
+# ==========================================
+# TUTEUR IA (CLIENT-SERVEUR) - Dépendances Python
+# Installation : pip install -r requirements.txt
+# ==========================================
+
+# --- Serveur web ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+# --- Orchestration LLM ---
+litellm>=1.40
+langgraph>=0.2
+
+# --- RAG (LlamaIndex + ChromaDB) ---
+llama-index>=0.10
+llama-index-embeddings-huggingface>=0.2
+chromadb>=1.0  # client compatible avec le serveur chromadb/chroma 1.x (Docker)
+
+# --- Audio côté serveur ---
+soundfile>=0.12
+numpy>=1.24
+webrtcvad>=2.0
+kokoro-onnx>=0.4
+
+# --- Configuration ---
+python-dotenv>=1.0
+pyyaml>=6.0
+jinja2>=3.1
+requests>=2.31
+
+# --- Monitoring ---
+psutil>=5.9
+
+# --- Cloud (optionnel, seulement si AGENT_MODE=hybrid ou cloud) ---
+# anthropic>=0.18
+# openai>=1.0
+
+# --- Retirés de la version locale (plus nécessaires côté serveur) ---
+# sounddevice, keyboard, pystray, Pillow, torch (Silero VAD)

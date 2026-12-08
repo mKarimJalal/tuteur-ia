@@ -1,0 +1,9 @@
+# Dépendances minimales : serveur en mode TUTOR_MOCK=1 (sans modèles)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+python-dotenv>=1.0
+pyyaml>=6.0
+jinja2>=3.1
+requests>=2.31
+psutil>=5.9

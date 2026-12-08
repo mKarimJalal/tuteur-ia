@@ -1,0 +1,10 @@
+# Sauvegarde hebdomadaire (déclenchée par tuteur-backup.timer)
+[Unit]
+Description=Sauvegarde du tuteur IA
+
+[Service]
+Type=oneshot
+User=tuteur
+WorkingDirectory=/opt/tuteur
+EnvironmentFile=/opt/tuteur/.env
+ExecStart=/opt/tuteur/venv/bin/python backup.py

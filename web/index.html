@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hibou, mon tuteur</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f5d8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Écran du NIP -->
+  <section id="pin-screen" class="screen">
+    <h1>🦉 Hibou</h1>
+    <p>Entre ton NIP pour commencer.</p>
+    <form id="pin-form" autocomplete="off">
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*"
+             minlength="4" maxlength="8" required aria-label="NIP">
+      <button type="submit">Entrer</button>
+    </form>
+    <p id="pin-error" class="error" role="alert"></p>
+  </section>
+
+  <!-- Écran de discussion -->
+  <section id="chat-screen" class="screen hidden">
+    <header>
+      <h1>🦉 Hibou</h1>
+      <label class="toggle"><input id="read-aloud" type="checkbox" checked> Lire à voix haute</label>
+      <button id="logout" class="secondary">Quitter</button>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <p id="status" class="status"></p>
+    <form id="chat-form">
+      <button id="talk" type="button" class="talk" aria-label="Maintenir pour parler">🎤 Maintenir pour parler</button>
+      <input id="message" type="text" maxlength="2000" placeholder="Ou écris ta question ici…" aria-label="Question">
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

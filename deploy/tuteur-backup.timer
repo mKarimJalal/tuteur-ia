@@ -1,0 +1,11 @@
+# Tous les dimanches à 21 h
+# sudo systemctl enable --now tuteur-backup.timer
+[Unit]
+Description=Sauvegarde hebdomadaire du tuteur IA
+
+[Timer]
+OnCalendar=Sun 21:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

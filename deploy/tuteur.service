@@ -1,0 +1,32 @@
+# ==========================================
+# Service systemd du tuteur (alternative à Docker sur le serveur dédié)
+# Installation :
+#   sudo cp deploy/tuteur.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now tuteur
+# Journaux : journalctl -u tuteur -f
+# ==========================================
+[Unit]
+Description=Tuteur IA (FastAPI) pour la tablette
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Utilisateur dédié sans privilèges (sudo useradd --system --home /opt/tuteur tuteur)
+User=tuteur
+Group=tuteur
+WorkingDirectory=/opt/tuteur
+EnvironmentFile=/opt/tuteur/.env
+ExecStart=/opt/tuteur/venv/bin/python server.py
+Restart=on-failure
+RestartSec=5
+
+# Durcissement
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/tuteur/logs /opt/tuteur/audio_cache /opt/tuteur/chroma_db /opt/tuteur/backup
+
+[Install]
+WantedBy=multi-user.target

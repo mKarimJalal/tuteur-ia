@@ -1,0 +1,4 @@
+# Outils de test (sans les modèles)
+-r requirements-min.txt
+pytest>=7.0
+httpx>=0.27
