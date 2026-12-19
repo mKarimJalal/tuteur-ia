@@ -41,18 +41,47 @@ serveur n'est joignable que depuis le réseau local.
 
 ## Architecture
 
-```
-Tablette (navigateur, HTTPS)                Serveur maison
-┌──────────────────────┐   réseau local   ┌───────────────────────────────────────┐
-│ web/ : NIP, texte,   │ ───────────────▶ │ server.py (FastAPI, port 8443)        │
-│ micro push-to-talk,  │ ◀─────────────── │  ├─ agents/orchestrator.py (LangGraph)│
-│ lecture audio        │  texte en continu│  ├─ router.py (LiteLLM) ─▶ LM Studio  │
-└──────────────────────┘                  │  │      Phi-4, 127.0.0.1:1234       │
-                                          │  ├─ retrieve.py (LlamaIndex+ChromaDB) │
-                                          │  ├─ transcribe.py (whisper.cpp)       │
-                                          │  ├─ speak.py (Kokoro)                 │
-                                          │  └─ logs/journal_parental_*.jsonl     │
-                                          └───────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph tablet["Tablette (Navigateur, HTTPS)"]
+        nip["NIP"]
+        texte["Texte"]
+        pushTalk["Micro push-to-talk"]
+        audioLecture["Lecture audio"]
+    end
+
+    subgraph server["Serveur maison"]
+        fastapi["server.py<br/>(FastAPI, port 8443)"]
+        orchestrator["agents/orchestrator.py<br/>(LangGraph)"]
+        router["router.py<br/>(LiteLLM)"]
+        retrieve["retrieve.py<br/>(LlamaIndex + ChromaDB)"]
+        transcribe["transcribe.py<br/>(whisper.cpp)"]
+        speak["speak.py<br/>(Kokoro)"]
+        logs["logs/journal_parental_*.jsonl"]
+        lmStudio["LM Studio<br/>Phi-4<br/>127.0.0.1:1234"]
+    end
+
+    nip -->|HTTPS réseau local| fastapi
+    texte -->|HTTPS réseau local| fastapi
+    pushTalk -->|HTTPS réseau local| fastapi
+
+    fastapi -->|texte en continu| audioLecture
+    fastapi --> orchestrator
+    orchestrator --> retrieve
+    orchestrator --> transcribe
+    orchestrator --> speak
+    orchestrator --> router
+    router --> lmStudio
+    orchestrator --> logs
+
+    style tablet fill:#f0f9ff,stroke:#38bdf8,color:#0c4a6e
+    style server fill:#f0fdf4,stroke:#4ade80,color:#14532d
+
+    classDef component fill:#fef2f2,stroke:#f87171,color:#1e293b
+    classDef external fill:#fff7ed,stroke:#fb923c,color:#1e293b
+
+    class fastapi,orchestrator,router,retrieve,transcribe,speak,logs component
+    class lmStudio external
 ```
 
 ## Démarrage rapide (machine de développement)
