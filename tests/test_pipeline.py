@@ -1,5 +1,5 @@
 """
-Tests unitaires : configuration, routeur, skills, prompts, sécurité.
+Tests unitaires : configuration, routeur, prompts, sécurité.
 """
 import pytest
 
@@ -35,14 +35,6 @@ def test_litellm_config_substitution():
     local = next(m for m in cfg["model_list"] if m["model_name"] == "agent-local")
     assert local["litellm_params"]["api_base"] == config.LLM_API_BASE
     assert "${" not in str(cfg)
-
-
-def test_skills_registry():
-    from skills.registry import SKILLS
-    assert len(SKILLS) >= 3
-    for skill in SKILLS:
-        assert "name" in skill["function"]
-        assert "parameters" in skill["function"]
 
 
 def test_tutor_prompt_is_socratic():

@@ -1,12 +1,14 @@
 # ==========================================
 # TUTEUR IA (CLIENT-SERVEUR) - Dépendances Python
 # Installation : pip install -r requirements.txt
+# Les paquets du serveur (mode factice et tests) sont figés; les paquets de modèles
+# gardent une borne minimale pour laisser choisir une version compatible avec la machine.
 # ==========================================
 
 # --- Serveur web ---
-fastapi>=0.110
-uvicorn[standard]>=0.29
-python-multipart>=0.0.9
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
 
 # --- Orchestration LLM ---
 litellm>=1.40
@@ -24,13 +26,13 @@ webrtcvad>=2.0
 kokoro-onnx>=0.4
 
 # --- Configuration ---
-python-dotenv>=1.0
-pyyaml>=6.0
-jinja2>=3.1
-requests>=2.31
+python-dotenv==1.2.4
+pyyaml==6.0.5
+jinja2==3.1.6
+requests==2.34.2
 
 # --- Monitoring ---
-psutil>=5.9
+psutil==7.2.2
 
 # --- Cloud (optionnel, seulement si AGENT_MODE=hybrid ou cloud) ---
 # anthropic>=0.18

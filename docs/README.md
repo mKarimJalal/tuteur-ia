@@ -16,7 +16,8 @@ docs/
     ├── 002-phi4-lm-studio-litellm.md
     ├── 003-whisper-kokoro-cote-serveur.md
     ├── 004-rag-chromadb-obsidian.md
-    └── 005-securite-enfant.md
+    ├── 005-securite-enfant.md
+    └── 006-orchestration-langgraph.md
 ```
 
 ## 🚀 Démarrage rapide
