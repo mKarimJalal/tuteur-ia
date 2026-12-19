@@ -58,7 +58,6 @@ ne correspondra plus après un changement d'adresse.
 | API du tuteur | 0.0.0.0:8443 | réseau local seulement (pare-feu + ALLOWED_NETWORKS) |
 | LM Studio | 127.0.0.1:1234 | le serveur lui-même |
 | Obsidian Local REST API | 127.0.0.1:27124 | le serveur lui-même |
-| whisper-server, ChromaDB (Docker) | réseau Docker interne | les conteneurs |
 
 - **Aucune redirection de port** sur le routeur et UPnP désactivé.
 - Linux (ufw) :

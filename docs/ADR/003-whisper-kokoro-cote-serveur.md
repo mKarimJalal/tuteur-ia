@@ -11,7 +11,8 @@ fournisseur et peut envoyer l'audio vers le cloud.
 - La tablette enregistre (MediaRecorder) et convertit en **WAV 16 kHz mono** avant l'envoi;
   le serveur reconvertit avec ffmpeg au besoin.
 - Transcription par **whisper.cpp** : binaire `build/bin/whisper-cli` en développement,
-  `build/bin/whisper-server` (HTTP `/inference`) dans Docker.
+  ou `whisper-server` en HTTP (`/inference`) via `WHISPER_SERVER_URL`, si l'on préfère un
+  serveur Whisper séparé.
 - Détection de parole **webrtcvad** avant Whisper pour éviter de transcrire un silence.
   Silero VAD (torch) retiré : trop lourd pour ce besoin.
 - Synthèse vocale **Kokoro** (kokoro-onnx, voix française `ff_siwis`) : le serveur renvoie

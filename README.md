@@ -1,5 +1,7 @@
 # Hibou : tuteur IA pour les devoirs (version client-serveur)
 
+[![CI](https://github.com/mKarimJalal/tuteur-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/mKarimJalal/tuteur-ia/actions/workflows/ci.yml)
+
 Un agent d'aide aux devoirs qui **guide l'enfant à réfléchir sans donner les réponses**.
 Le serveur tourne sur une machine du réseau de la maison; l'enfant l'utilise depuis
 le navigateur de sa tablette (aucun magasin d'applications).

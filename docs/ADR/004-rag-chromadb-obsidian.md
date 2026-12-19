@@ -11,8 +11,8 @@ n'est pas forcément ouvert, donc le plugin Local REST API n'est pas toujours di
 - `index_vault.py` lit les fichiers Markdown **directement sur le disque**, découpe par
   titres et indexe dans **ChromaDB** avec des embeddings HuggingFace via LlamaIndex.
 - Modèle d'embedding **multilingue** par défaut (les notes sont en français).
-- ChromaDB embarqué (`chroma_db/`) hors Docker; serveur ChromaDB (service `chromadb`)
-  dans Docker via `CHROMA_HOST`.
+- ChromaDB embarqué (`chroma_db/`) par défaut; un serveur ChromaDB séparé peut être
+  utilisé via `CHROMA_HOST`.
 - Le plugin Local REST API devient **optionnel** (`USE_OBSIDIAN_API=1`), pour écrire
   seulement dans le dossier `Tuteur/`.
 - Identifiants de passages basés sur le chemin relatif (plus de collision entre dossiers).
