@@ -12,11 +12,8 @@ Le code vit dans GitHub dès le premier jour : une machine perdue ne doit plus e
 
 ### A1. Dépôt et environnement
 ```bash
-python bootstrap_project_reseau.py tuteur-ia
+git clone https://github.com/mKarimJalal/tuteur-ia.git
 cd tuteur-ia
-git init && git add . && git commit -m "Squelette client-serveur"
-git remote add origin git@github.com:<ton-compte>/tuteur-ia.git   # dépôt privé au début
-git push -u origin main
 python -m venv venv && source venv/bin/activate   # Windows : venv\Scripts\activate
 pip install -r requirements-min.txt                # suffisant pour le mode factice
 cp .env.example .env
@@ -102,8 +99,8 @@ clés). Refaire les certificats mkcert pour la nouvelle IP et les réinstaller s
   sudo systemctl daemon-reload
   sudo systemctl enable --now tuteur tuteur-backup.timer
   ```
-- **Docker** : depuis le dossier des générateurs, `python add_docker_reseau.py /opt/tuteur`, puis `make up` (ou `docker/start.sh`)
-  (voir `docker/LISEZMOI.md`, dont la note sur LM Studio et le réseau Docker).
+- Le dépôt ne fournit pas de fichiers Docker : le déploiement prévu sur le serveur dédié
+  est le service systemd ci-dessus.
 
 ### B5. Recette
 Même liste qu'en A8, plus : redémarrer le serveur et vérifier que le tuteur revient seul;

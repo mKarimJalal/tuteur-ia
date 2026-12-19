@@ -19,6 +19,6 @@ résultats dans la première version. Les questions viennent d'un enfant.
 ## Conséquences
 - (+) Vie privée et coût nul à l'usage.
 - (−) La qualité dépend du matériel (ADR sur le choix du serveur dédié à venir).
-- Docker : un conteneur ne joint pas un service lié à 127.0.0.1 de l'hôte. Avec Docker,
-  LM Studio doit écouter sur une interface joignable par le réseau Docker et le pare-feu
-  doit bloquer le port 1234 depuis le réseau local (voir `docker/LISEZMOI.md`).
+- Docker : un conteneur ne joint pas un service lié à 127.0.0.1 de l'hôte. Si le tuteur
+  était un jour conteneurisé, LM Studio devrait écouter sur une interface joignable par
+  le réseau Docker et le pare-feu devrait bloquer le port 1234 depuis le réseau local.
